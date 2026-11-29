@@ -74,7 +74,7 @@ export default function Lake() {
               </ol>
               {TIMELINE.length > 2 && (
                 <details className="group">
-                  <summary className={summary}>
+                  <summary className={summary} data-track="roles_toggled" data-track-label="logbook">
                     <span className="group-open:hidden">Show {TIMELINE.length - 2} more roles</span>
                     <span className="hidden group-open:inline">Show fewer roles</span>
                   </summary>

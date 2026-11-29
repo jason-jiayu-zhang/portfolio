@@ -1,9 +1,10 @@
-import { Suspense, lazy } from 'react'
-import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration, Navigate, useParams, useRouteError, isRouteErrorResponse } from 'react-router-dom'
+import { Suspense, lazy, useEffect } from 'react'
+import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration, Navigate, useLocation, useParams, useRouteError, isRouteErrorResponse } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import { SmoothScroll } from './components/SmoothScroll'
 import { NOTES, loadBody } from './data/notes'
 import { useDescentDirection } from './utils/descent'
+import { trackPage } from './utils/analytics'
 
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
 const ExperimentPage = lazy(() => import('./pages/ExperimentPage'))
@@ -13,6 +14,8 @@ const fallback = <div className="min-h-screen bg-ground" />
 
 function RootLayout() {
   useDescentDirection()
+  const { pathname } = useLocation()
+  useEffect(() => trackPage(pathname), [pathname])
   return (
     <SmoothScroll>
       <a href="#main" className="skip-link">

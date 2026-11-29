@@ -217,6 +217,7 @@ export default function Beliefs() {
         <button
           type="button"
           onClick={() => setPlaying((v) => !v)}
+          data-track="beliefs_playback_toggled"
           className="hidden min-h-11 items-center gap-2 text-sm text-mist decoration-1 underline-offset-[0.35em] hover:text-cream hover:underline md:inline-flex"
         >
           <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
@@ -305,6 +306,7 @@ export default function Beliefs() {
               aria-controls="belief-panel"
               tabIndex={i === active ? 0 : -1}
               onClick={() => choose(i)}
+              data-track="belief_selected"
               className={`belief-tab px-3 pb-2 pt-4 text-center text-base font-bold leading-snug lg:px-4 lg:text-lg ${
                 i === active ? 'text-cream' : 'text-mist hover:text-cream'
               }`}
