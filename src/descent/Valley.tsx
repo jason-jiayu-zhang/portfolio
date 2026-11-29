@@ -55,6 +55,7 @@ export function FloorFooter() {
             0 m · valley floor
           </p>
         </div>
+        <p className="mt-4 text-sm text-mist">Anonymous, cookie-free visit stats via PostHog and Vercel.</p>
       </div>
     </footer>
   )
