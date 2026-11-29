@@ -107,6 +107,8 @@ function Shelf() {
                 onPointerEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
+                data-track="book_selected"
+                data-track-label={b.title}
                 className={`spine relative w-full overflow-hidden ${s.fill} ${s.ink}`}
                 style={{ height: `${h}rem` }}
               >

@@ -1,9 +1,12 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { track } from '../utils/analytics'
 import Header from '../components/Header'
 import { Contact, FloorFooter } from '../descent/Valley'
 
 export default function NotFoundPage({ variant = 'missing', faultLabel }: { variant?: 'missing' | 'error'; faultLabel?: string }) {
   const error = variant === 'error'
+  useEffect(() => track('page_not_found', { variant, fault: faultLabel }), [variant, faultLabel])
   return (
     <div className="min-h-screen">
       <Header label="Off the trail" />
