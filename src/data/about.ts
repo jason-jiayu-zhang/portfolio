@@ -38,7 +38,7 @@ export const TIMELINE: TimelineEntry[] = [
     org: 'Figma @ UC Davis',
     tags: ['Community', 'Design Education', 'Workshop Facilitation'],
     detail:
-      'Selected as one of Figma\'s global Campus Leaders — hosting workshops, Tech Mixer events, and Sticker Café drops. Bridges the gap between professional-grade tooling and student design culture.',
+      'Selected as one of Figma\'s global Campus Leaders: hosting workshops, events, and design-a-thons. Bridges the gap between professional-grade tooling and student design culture.',
   },
   {
     period: 'Mar 2025 – Present',
