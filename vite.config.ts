@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { relative, resolve } from 'node:path'
-import { defineConfig, type Connect, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Connect, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { parseNote } from './src/data/noteParse'
 
@@ -42,7 +42,27 @@ const genreGuide: Plugin = {
   },
 }
 
+// Vercel runs api/ in production; this answers the same route under `vite dev`,
+// with the SPOTIFY_ values from .env.local (server side only, never bundled).
+const rotationApi: Plugin = {
+  name: 'rotation-api',
+  configureServer(server) {
+    Object.assign(process.env, loadEnv(server.config.mode, server.config.root, 'SPOTIFY_'))
+    server.middlewares.use('/api/rotation', async (_req, res, next) => {
+      try {
+        const { GET } = (await server.ssrLoadModule('/api/rotation.ts')) as { GET: () => Promise<Response> }
+        const reply = await GET()
+        res.statusCode = reply.status
+        res.setHeader('Content-Type', 'application/json')
+        res.end(await reply.text())
+      } catch (err) {
+        next(err)
+      }
+    })
+  },
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [notesMeta(), genreGuide, react()],
+  plugins: [notesMeta(), genreGuide, rotationApi, react()],
 })

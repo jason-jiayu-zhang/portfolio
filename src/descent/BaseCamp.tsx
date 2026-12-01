@@ -4,6 +4,7 @@ import { ESSAYS, SERIES, SHORTS, formatDate } from '../data/notes'
 import { BOOKSHELF } from '../data/about'
 import Edge from './Edge'
 import GameRoutes from './GameRoutes'
+import Tracklist from './Tracklist'
 import { STRATA } from './terrain'
 
 // Spine fills cycle through the landscape palette; ink flips with the fill.
@@ -157,7 +158,7 @@ export default function BaseCamp() {
             Base Camp
           </h2>
           <p className="max-w-[40ch] text-lg text-mist md:justify-self-end md:text-right">
-            Where I rest between climbs: the books and games that fill the hours after the laptop closes.
+            Where I rest between climbs: the books, music and games that fill the hours after the laptop closes.
           </p>
         </div>
 
@@ -177,6 +178,11 @@ export default function BaseCamp() {
             <h3 className="mb-6 text-xl font-bold text-cream">On the shelf</h3>
             <Shelf />
           </div>
+        </div>
+
+        <div className="mt-20 md:mt-24">
+          <h3 className="mb-6 text-xl font-bold text-cream md:mb-8">On repeat</h3>
+          <Tracklist />
         </div>
 
         <div className="mt-20 md:mt-24">

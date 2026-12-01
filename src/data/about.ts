@@ -26,6 +26,7 @@ export interface BookEntry {
 export interface RotationEntry {
   artist: string
   note: string
+  url?: string // set on live Spotify entries
 }
 
 // Hand-ordered: the first two show in the logbook, the rest sit behind the fold.
@@ -136,6 +137,7 @@ export const BOOKSHELF: BookEntry[] = [
 
 // ─── CURRENT ROTATIONS ────────────────────────────────────────────────────────
 
+// Shown until /api/rotation answers, and whenever it can't.
 export const ROTATIONS: RotationEntry[] = [
   { artist: 'Neuro-sama', note: 'Neurotoxin' },
   { artist: 'Imagine Dragons', note: 'Amsterdam' },
