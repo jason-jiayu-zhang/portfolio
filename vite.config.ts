@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { relative, resolve } from 'node:path'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, type Connect, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { parseNote } from './src/data/noteParse'
 
@@ -25,7 +25,24 @@ function notesMeta(): Plugin {
   }
 }
 
+// Vite doesn't resolve index.html for directories in public/, so without this
+// the SPA fallback serves the portfolio at /genre-guide.
+const serveGenreGuide: Connect.NextHandleFunction = (req, _res, next) => {
+  req.url = req.url?.replace(/^\/genre-guide\/?(?=\?|$)/, '/genre-guide/index.html')
+  next()
+}
+
+const genreGuide: Plugin = {
+  name: 'genre-guide',
+  configureServer: (server) => {
+    server.middlewares.use(serveGenreGuide)
+  },
+  configurePreviewServer: (server) => {
+    server.middlewares.use(serveGenreGuide)
+  },
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [notesMeta(), react()],
+  plugins: [notesMeta(), genreGuide, react()],
 })
