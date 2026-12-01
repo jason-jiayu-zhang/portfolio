@@ -52,12 +52,22 @@ async function topTracks() {
     .slice(0, COUNT)
 }
 
+// Seconds until the next Monday 16:30 UTC, half an hour before the weekly check.
+function untilRefresh(now = new Date()) {
+  const next = new Date(now)
+  next.setUTCHours(16, 30, 0, 0)
+  next.setUTCDate(next.getUTCDate() + ((8 - next.getUTCDay()) % 7))
+  if (next <= now) next.setUTCDate(next.getUTCDate() + 7)
+  return Math.ceil((next.getTime() - now.getTime()) / 1000)
+}
+
 export async function GET() {
   try {
     const tracks = await topTracks()
     return Response.json({ tracks }, {
-      // Browsers recheck; Vercel's CDN holds one copy for a day.
-      headers: { 'Cache-Control': 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800' },
+      // Browsers recheck; Vercel's CDN holds its copy until Monday's refresh. No
+      // stale-while-revalidate, or the check at 17:00 could read last week's list.
+      headers: { 'Cache-Control': `public, max-age=0, s-maxage=${untilRefresh()}, stale-if-error=604800` },
     })
   } catch (err) {
     console.error('[rotation]', err instanceof Error ? err.message : 'unknown error')
