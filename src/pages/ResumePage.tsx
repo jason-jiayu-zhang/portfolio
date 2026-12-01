@@ -80,6 +80,17 @@ export default function ResumePage() {
             <path d={RIDGE} />
           </svg>
 
+          <Section label="Education">
+            <p className="resume-row">
+              <span>
+                <strong>{RESUME.education.school}</strong>
+                <span className="resume-sep" aria-hidden="true"> · </span>
+                <span className="resume-sub">{RESUME.education.degrees}</span>
+              </span>
+              <span className="resume-date">{RESUME.education.period}</span>
+            </p>
+          </Section>
+
           <Section label="Experience">
             {RESUME.experience.map((r) => (
               <div key={r.org} className="resume-role">
@@ -100,15 +111,24 @@ export default function ResumePage() {
             ))}
           </Section>
 
-          <Section label="Education">
-            <p className="resume-row">
-              <span>
-                <strong>{RESUME.education.school}</strong>
-                <span className="resume-sep" aria-hidden="true"> · </span>
-                <span className="resume-sub">{RESUME.education.degrees}</span>
-              </span>
-              <span className="resume-date">{RESUME.education.period}</span>
-            </p>
+          <Section label="Projects">
+            {RESUME.projects.map((r) => (
+              <div key={r.org} className="resume-role">
+                <p className="resume-row">
+                  <span>
+                    <strong>{r.org}</strong>
+                    <span className="resume-sep" aria-hidden="true"> · </span>
+                    <span className="resume-sub">{r.role}</span>
+                  </span>
+                  <span className="resume-date">{r.period}</span>
+                </p>
+                <ul className="resume-points">
+                  {r.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </Section>
 
           <Section label="Awards">

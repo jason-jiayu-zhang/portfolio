@@ -10,7 +10,7 @@ export type ResumeRole = {
 
 export const RESUME = {
   name: 'Jason Jiayu Zhang',
-  title: 'Design Engineer',
+  title: 'Product Designer & Design Engineer',
   contact: [
     { label: 'jason.zhangjiayu.com', href: 'https://jason.zhangjiayu.com' },
     { label: 'linkedin.com/in/jason-jiayu-zhang', href: 'https://www.linkedin.com/in/jason-jiayu-zhang/' },
@@ -30,22 +30,12 @@ export const RESUME = {
     },
     {
       org: 'Cattlelog',
-      role: 'Product Designer & UI Engineer',
+      role: 'Design Engineer',
       period: 'Mar 2025 – Present',
       points: [
         'Built the design system behind Cattlelog (40,000+ users) in React, TypeScript, and Tailwind CSS on Headless UI and Radix UI primitives, with components kept in sync with the Figma design tokens.',
         'Built a library of accessible components, including Framer Motion micro-interactions and Recharts grade-distribution charts; with a Vite build pipeline, it cut frontend delivery time by 30%.',
         'Improved performance and search discovery by 25% with TanStack Virtual for long lists and TanStack Query for data fetching, and confirmed the gains in PostHog analytics.',
-      ],
-    },
-    {
-      org: 'Fimanu',
-      role: 'Full Stack Designer & Developer',
-      period: 'Jan 2026 – Present',
-      points: [
-        'Designed and built a full-stack productivity platform in React, TypeScript, and Tailwind CSS that turns raw user data into interactive heatmaps.',
-        'Wrote the Figma integration: OAuth for sign-in, and the Figma REST API to pull design metadata in real time and keep the database in sync.',
-        'Ran usability tests on the data-visualization screens (95% task completion across 10+ participants) and shipped every UI revision that came out of them.',
       ],
     },
     {
@@ -57,9 +47,21 @@ export const RESUME = {
         'Ran the creative pipeline for 2 recruitment cycles, producing 45+ assets for social, web, and presentations under one consistent brand.',
       ],
     },
+  ] satisfies ResumeRole[],
+  projects: [
+    {
+      org: 'Fimanu',
+      role: 'Design Engineer',
+      period: 'Jan 2026 – Present',
+      points: [
+        'Designed and built a full-stack productivity platform in React, TypeScript, and Tailwind CSS that turns raw user data into interactive heatmaps.',
+        'Wrote the Figma integration: OAuth for sign-in, and the Figma REST API to pull design metadata in real time and keep the database in sync.',
+        'Ran usability tests on the data-visualization screens (95% task completion across 10+ participants) and shipped every UI revision that came out of them.',
+      ],
+    },
     {
       org: 'Spot',
-      role: 'Product Designer',
+      role: 'Product Designer, UC Davis pitch competition',
       period: 'Feb 2025',
       points: [
         'Designed a real-time campus map that shows which study spots are free, after finding that students lose time hunting for one.',
