@@ -75,8 +75,11 @@ const now = () => performance.now()
 let lastLink: { path: string; area: string; label: string; outbound: boolean; at: number } | null = null
 // A link counts as the cause of a page change only if it came just before.
 const LINK_WINDOW_MS = 3000
-// Set by the browser's back and forward buttons, read by the next page change.
-let wentBack = false
+// When the browser's back or forward button was last used. Listened for from
+// module load in the capture phase, so it is set before the router, which
+// registers its own listener first, renders the new page.
+let backAt = -Infinity
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => (backAt = now()), true)
 
 function trackClicks() {
   const onClick = (e: MouseEvent) => {
@@ -107,7 +110,6 @@ function trackClicks() {
   document.addEventListener('click', onClick, true)
   // Middle click opens a new tab without firing "click".
   document.addEventListener('auxclick', (e) => e.button === 1 && onClick(e), true)
-  window.addEventListener('popstate', () => (wentBack = true))
 }
 
 /**
@@ -278,8 +280,9 @@ function exitPage(how: string, to?: string) {
 export function trackPage(path: string) {
   if (!enabled || path === page.path) return
   const from = page.path || 'landing'
-  const back = wentBack
-  wentBack = false
+  // Only a page change straight after the button counts, so a stale press never carries over.
+  const back = now() - backAt < 1000
+  backAt = -Infinity
   exitPage(back ? 'back' : 'navigated', path)
   page = freshPage(path)
   const content = contentOf(path)
