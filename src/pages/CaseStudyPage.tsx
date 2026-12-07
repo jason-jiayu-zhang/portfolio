@@ -469,7 +469,7 @@ export default function CaseStudyPage() {
             <a
               href={project.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener"
               className="mat on-cream mt-7 inline-flex min-h-11 items-center gap-2 px-5 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-action transition-colors hover:bg-white"
             >
               Visit {project.title} <Arrow up className="h-4 w-4" />

@@ -90,7 +90,7 @@ export function Camp({ project, alt, flip }: { project: Project; alt: number; fl
             <a
               href={project.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener"
               className="inline-flex min-h-11 items-center gap-1.5 text-[0.8rem] font-bold text-cream underline decoration-1 underline-offset-[0.4em] hover:text-white"
             >
               Visit {project.title} <Arrow up className="h-4 w-4" />

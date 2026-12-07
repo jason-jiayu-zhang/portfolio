@@ -67,7 +67,7 @@ export const PROJECTS: Project[] = [
     narrative: [
       'Cattlelog is a course and professor catalog for UC Davis that combines professor reviews, grade distributions and official course data.',
     ],
-    url: 'https://daviscattlelog.com',
+    url: 'https://daviscattlelog.com/?utm_source=jason-portfolio',
     status: 'live',
     caseStudy: {
       executiveSummary:
@@ -241,7 +241,7 @@ export const PROJECTS: Project[] = [
     narrative: [
       'Fimanu turns Figma version history into a GitHub-style activity heatmap and embeddable widgets that show how consistently you design.',
     ],
-    url: 'https://fimanu.com',
+    url: 'https://fimanu.com/?utm_source=jason-portfolio',
     status: 'live',
     caseStudy: {
       executiveSummary:
