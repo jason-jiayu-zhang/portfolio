@@ -20,11 +20,11 @@ A single person who designs and ships: Figma-to-code parity, design systems and 
 
 ## Operating Context
 
-Static React SPA deployed on Vercel (jason.zhangjiayu.com). Routes: home (hero, work, studio, about), `/case-studies/:slug`, experiment log, 404. Resume is `/Resume.pdf`.
+Static React SPA deployed on Vercel (jason.zhangjiayu.com). Routes: home (hero, work, studio, about), `/case-studies/:slug`, `/studio/:id` (experiments), `/notes` and `/notes/:slug`, `/resume`, 404. Resume is `/Resume.pdf`.
 
 ## Capabilities and Constraints
 
-- Stack in place: React 19, TypeScript, Vite, Tailwind 3, react-router, GSAP, Lenis. Content lives in `src/data/portfolio.ts` and `src/data/about.ts`.
+- Stack in place: React 19, TypeScript, Vite, Tailwind 3, react-router, Lenis. Content lives in `src/data/portfolio.ts` and `src/data/about.ts`.
 - Navigation: Work, Studio, About, Resume, plus a Contact / "Let's talk" action.
 - Socials: LinkedIn, X, email, GitHub (see `BIO` in portfolio.ts).
 - Case-study template carries: role, timeline, team, At a Glance (product, goal, impact), problem framing, ideation and iteration collections, process (research, define, design).
