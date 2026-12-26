@@ -57,6 +57,17 @@ export default function Markdown({ source, verse = false }: { source: string; ve
             </p>
           )
         }
+        const img = block.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/)
+        if (img) {
+          return (
+            <figure key={i} className="mat on-cream !my-8 p-2 md:p-2.5">
+              <a href={img[2]} target="_blank" rel="noreferrer">
+                <img src={img[2]} alt={img[1]} loading="lazy" decoding="async" className="mx-auto block h-auto max-h-[80vh] w-auto max-w-full" />
+              </a>
+              <figcaption className="px-1 pb-0.5 pt-2.5 text-sm leading-snug text-action">{img[1]}</figcaption>
+            </figure>
+          )
+        }
         const h = block.match(/^(#{2,3})\s+(.*)$/)
         if (h && lines.length === 1) {
           return h[1] === '##' ? (
@@ -72,10 +83,33 @@ export default function Markdown({ source, verse = false }: { source: string; ve
             </blockquote>
           )
         }
-        if (lines.every((l) => /^[-*]\s+/.test(l))) {
+        if (lines.length > 1 && lines.every((l) => l.startsWith('|'))) {
+          const [head, ...rows] = lines.map((l) => l.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()))
+          return (
+            <div key={i} className="overflow-x-auto">
+              <table className="w-full min-w-[34rem] border-collapse text-left text-[0.95rem] leading-snug">
+                <thead>
+                  <tr>{head.map((c, j) => <th key={j} className="border-b border-sand/50 p-2 align-top text-cream">{inline(c, j)}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {rows.map((r, k) => (
+                    <tr key={k}>
+                      {r.map((c, j) => (
+                        <td key={j} className="border-b border-sand/20 p-2 align-top">
+                          {c.split('<br>').map((part, m) => <span key={m} className="block">{inline(part, m)}</span>)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        }
+        if (lines.every((l) => /^\s*[-*]\s+/.test(l))) {
           return (
             <ul key={i} className="list-disc space-y-1.5 pl-5 marker:text-sand">
-              {lines.map((l, j) => <li key={j}>{inline(l.replace(/^[-*]\s+/, ''))}</li>)}
+              {lines.map((l, j) => <li key={j} className={/^\s/.test(l) ? 'ml-6' : undefined}>{inline(l.replace(/^\s*[-*]\s+/, '').replaceAll('\\<', '<'))}</li>)}
             </ul>
           )
         }
@@ -95,7 +129,7 @@ export default function Markdown({ source, verse = false }: { source: string; ve
             </p>
           )
         }
-        return <p key={i}>{inline(lines.join(' '))}</p>
+        return <p key={i}>{inline(lines.join(' ').replace(/^(\d+)\\\./, '$1.').replaceAll('\\<', '<'))}</p>
       })}
     </>
   )
