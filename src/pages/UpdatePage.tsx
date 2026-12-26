@@ -7,6 +7,17 @@ import NotFoundPage from './NotFoundPage'
 import { formatDate } from '../data/notes'
 import { UPDATES } from '../data/updates'
 
+/** One section per `##` heading; anything before the first is filed under Overview. */
+function toSections(markdown: string) {
+  return markdown
+    .split(/^(?=## )/m)
+    .filter((part) => part.trim())
+    .map((part, i) => {
+      const match = part.match(/^## (.*)\r?\n/)
+      return { id: `update-${i}`, title: match?.[1] ?? 'Overview', source: match ? part.slice(match[0].length) : part }
+    })
+}
+
 export default function UpdatePage() {
   const { doc } = useParams<{ doc: string }>()
   const update = UPDATES.find((u) => u.slug === doc)
@@ -28,8 +39,24 @@ export default function UpdatePage() {
             <p className="mt-5 max-w-[52ch] text-lg text-paper md:text-xl">{update.dek}</p>
             <p className="tabnum mt-5 text-sm text-mist">Cattlelog · {formatDate(update.date)}</p>
           </header>
-          <div className="mt-12 max-w-[68ch] space-y-5 text-[1.0625rem] leading-[1.75] text-paper md:text-lg">
-            <Markdown source={body ?? ''} />
+          <div className="mt-14 space-y-12 md:mt-20 md:space-y-16">
+            {toSections(body ?? '').map(({ id, title, source }) => (
+              <section
+                key={id}
+                aria-labelledby={id}
+                className="border-t border-dashed border-cream/30 pt-10 md:pt-12 lg:grid lg:grid-cols-12 lg:gap-x-10"
+              >
+                {/* As in the case study: the heading stands in the margin and stays with its section. */}
+                <div className="lg:sticky lg:top-8 lg:col-span-4 lg:self-start lg:pr-4">
+                  <h2 id={id} className="text-[1.5rem] font-bold leading-[1.2] tracking-[-0.01em] text-cream md:text-[1.875rem]">
+                    {title}
+                  </h2>
+                </div>
+                <div className="mt-5 min-w-0 space-y-4 text-[1.0625rem] leading-[1.7] text-paper lg:col-span-8 lg:mt-0 [&>*]:max-w-[34rem] [&>*:first-child]:!mt-0 [&>figure]:max-w-[52rem] [&>div]:max-w-[52rem]">
+                  <Markdown source={source} />
+                </div>
+              </section>
+            ))}
           </div>
         </article>
       </main>
