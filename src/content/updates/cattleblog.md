@@ -47,6 +47,6 @@ By creating a hub for users to navigate towards, better SEO for users to find Ca
 Blog traffic over the last 12 months, from PostHog:
 
 - 12,538 pageviews from 7,242 unique readers
-- 43.7% of blog readers (3,168) also searched, selected a course or viewed grade distributions
-- The two most-read posts, on easy classes and easy GEs, drew about 70% of blog pageviews
+- 43.7% of blog readers (3,168) converted, going from the blog into the product to search, select a course or view grade distributions
+- The two most-read posts, on easy classes and easy GEs, drew about 70% of blog pageviews. I was on the team when they were written, as an early SEO prototype of CattleBlog with the same goals
 - The biggest months were May 2026 (1,960 pageviews) and November 2026 (1,819), around registration
