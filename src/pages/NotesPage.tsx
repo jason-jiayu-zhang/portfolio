@@ -64,6 +64,14 @@ export default function NotesPage() {
       <main id="main" tabIndex={-1} className="outline-none mx-auto max-w-[1080px] px-5 pt-[7.5rem] md:px-8 md:pt-[9.5rem] lg:px-0">
         <h1 className="wordmark !text-sand text-[clamp(3.2rem,9vw,7rem)]">Field Notes</h1>
 
+        <p className="mt-6 text-lg text-paper">
+          Looking for work notes? Read my{' '}
+          <Link viewTransition to="/case-studies/cattlelog/updates" className="font-bold text-cream underline underline-offset-[0.3em]">
+            Cattlelog design updates
+          </Link>
+          .
+        </p>
+
         {ESSAYS.length > 0 && (
           <section aria-labelledby="essays-h" className="mt-16 md:mt-20">
             <h2 id="essays-h" className="text-2xl font-bold text-cream md:text-[1.875rem]">Essays</h2>

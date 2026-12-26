@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration, Navigat
 import HomePage from './pages/HomePage'
 import { SmoothScroll } from './components/SmoothScroll'
 import { NOTES, loadBody } from './data/notes'
+import { loadUpdate } from './data/updates'
 import { useDescentDirection } from './utils/descent'
 import { trackPage } from './utils/analytics'
 
@@ -55,6 +56,12 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'case-studies/:slug', element: <Suspense fallback={fallback}><CaseStudyPage /></Suspense> },
+      { path: 'case-studies/cattlelog/updates', lazy: async () => ({ Component: (await import('./pages/UpdatesPage')).default }) },
+      {
+        path: 'case-studies/cattlelog/updates/:doc',
+        loader: ({ params }) => loadUpdate(params.doc ?? ''),
+        lazy: async () => ({ Component: (await import('./pages/UpdatePage')).default }),
+      },
       { path: 'work/:slug', element: <LegacyWorkRedirect /> },
       { path: 'studio/:id', element: <Suspense fallback={fallback}><ExperimentPage /></Suspense> },
       // Notes resolve their code (and a note its text) before the page changes,

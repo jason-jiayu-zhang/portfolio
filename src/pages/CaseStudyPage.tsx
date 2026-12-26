@@ -12,6 +12,7 @@ import { Arrow } from '../descent/Camp'
 import { campAlt } from '../descent/terrain'
 import { FloorFooter } from '../descent/Valley'
 import { PROJECTS } from '../data/portfolio'
+import { UPDATES } from '../data/updates'
 import type { CaseStudyCallout, CaseStudyImage, CaseStudyList } from '../types/portfolio'
 
 type Band = 'alpine' | 'treeline' | 'lake' | 'camp' | 'valley'
@@ -249,10 +250,11 @@ export default function CaseStudyPage() {
     if (cs.figmaActivityEmbedUrl) out.push({ id: 'live', label: 'Live activity', short: 'Live', band: 'lake' })
     if (cs.lessons) out.push({ id: 'lessons', label: 'What I learned', short: 'Learned', band: 'camp', waypoint: true })
     if (cs.roadmap) out.push({ id: 'roadmap', label: "What's next", band: 'camp' })
+    if (project?.id === 'cattlelog') out.push({ id: 'thinking', label: 'Design thinking', short: 'Thinking', band: 'camp', waypoint: true })
     if (screens.length) out.push({ id: 'screens', label: 'Screens', band: 'valley' })
     out.push({ id: 'next', label: 'Next ascent', band: 'valley' })
     return out
-  }, [cs, screens])
+  }, [cs, screens, project])
 
   // The route steps down evenly from the camp to the valley floor.
   const altOf = useMemo(() => {
@@ -423,6 +425,34 @@ export default function CaseStudyPage() {
             </p>
           </Section>
         )
+      case 'thinking':
+        return (
+          <Section key={leg.id} leg={leg} alt={alt}>
+            <p className="cs-prose text-paper">
+              See actual examples: the documents I wrote at AggieWorks, with the problem, the evidence and the designs behind each change.
+            </p>
+            <ul className="mt-6 grid max-w-[52rem] gap-4 md:grid-cols-2">
+              {['grade-and-comparison-headers', 'catalog-user-flow', 'filters-and-header', 'landing-page'].map((slug) => {
+                const u = UPDATES.find((d) => d.slug === slug)!
+                return (
+                  <li key={slug} className="flex">
+                    <Link viewTransition to={`/case-studies/cattlelog/updates/${slug}`} className="mat on-cream group w-full px-5 py-4 text-night">
+                      <span className="block font-bold group-hover:underline">{u.title}</span>
+                      <span className="mt-1 block text-[0.95rem] leading-snug">{u.dek}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+            <Link
+              viewTransition
+              to="/case-studies/cattlelog/updates"
+              className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-bold text-cream underline decoration-1 underline-offset-[0.4em] hover:text-white"
+            >
+              All {UPDATES.length} design updates <Arrow up className="h-4 w-4" />
+            </Link>
+          </Section>
+        )
       case 'screens':
         return (
           <Section key={leg.id} leg={leg} alt={alt}>
@@ -474,6 +504,15 @@ export default function CaseStudyPage() {
             >
               Visit {project.title} <Arrow up className="h-4 w-4" />
             </a>
+          )}
+          {project.id === 'cattlelog' && (
+            <Link
+              viewTransition
+              to="/case-studies/cattlelog/updates"
+              className="mat on-cream ml-3 mt-7 inline-flex min-h-11 items-center gap-2 px-5 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-action transition-colors hover:bg-white"
+            >
+              Design updates <Arrow up className="h-4 w-4" />
+            </Link>
           )}
         </div>
       </header>
