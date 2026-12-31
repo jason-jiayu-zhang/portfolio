@@ -268,7 +268,12 @@ const VIEWS: [View, string][] = [
   ['full', 'Full story'],
 ]
 
-function ViewToggle({ cs, view }: { cs: CaseStudyContent; view: View }) {
+/**
+ * How far down the trail to read. One route, drawn like the profile above it:
+ * the quick read stops at the first marker, the full story goes to the end.
+ * The stretch you are reading is solid sand, the rest stays dashed.
+ */
+function TrailLength({ cs, view }: { cs: CaseStudyContent; view: View }) {
   const navigate = useNavigate()
   const { search, hash } = useLocation()
   const pick = (next: View) => {
@@ -277,20 +282,35 @@ function ViewToggle({ cs, view }: { cs: CaseStudyContent; view: View }) {
     navigate({ search: params.toString(), hash }, { replace: true, preventScrollReset: true })
   }
   return (
-    <div role="group" aria-label="Case study length" className="mat on-cream inline-flex">
-      {VIEWS.map(([id, label]) => (
-        <button
-          key={id}
-          type="button"
-          aria-pressed={view === id}
-          onClick={() => pick(id)}
-          data-track="case_study_view_changed"
-          data-track-label={id}
-          className={`min-h-11 px-4 text-[0.95rem] transition-colors ${view === id ? 'bg-action font-bold text-cream' : 'text-action hover:bg-white'}`}
-        >
-          {label} <span className="tabnum text-sm font-medium">· {readMinutes(cs, id)} min</span>
-        </button>
-      ))}
+    <div role="group" aria-label="Case study length" className="relative flex max-w-[27rem]">
+      {VIEWS.map(([id, label]) => {
+        const on = view === id
+        return (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={on}
+            onClick={() => pick(id)}
+            data-track="case_study_view_changed"
+            data-track-label={id}
+            className={`group relative flex min-h-14 flex-1 items-start justify-end gap-2 focus-visible:!outline-offset-0 whitespace-nowrap pt-2 text-[0.75rem] font-bold uppercase tracking-[0.14em] ${on ? 'text-cream' : 'text-mist hover:text-white'}`}
+          >
+            <span className={on ? '' : 'underline decoration-1 underline-offset-[0.4em]'}>{label}</span>
+            <span className="tabnum font-medium normal-case tracking-normal">{readMinutes(cs, id)} min</span>
+            <span
+              className={`absolute bottom-[9px] right-0 z-10 h-2.5 w-2.5 rotate-45 border-2 ${on ? 'border-sand bg-sand' : 'border-cream bg-peri-deep group-hover:bg-cream'}`}
+              aria-hidden="true"
+            />
+          </button>
+        )
+      })}
+      <svg className="pointer-events-none absolute inset-x-0 bottom-[13px] h-[3px] w-full overflow-visible" aria-hidden="true">
+        <line x1="0" y1="1.5" x2="100%" y2="1.5" stroke="#eeebe2" strokeOpacity="0.6" strokeWidth="1.5" strokeDasharray="2 7" />
+      </svg>
+      <span
+        className={`pointer-events-none absolute bottom-[13px] left-0 h-[3px] w-full origin-left bg-sand transition-transform duration-[600ms] ease-out motion-reduce:transition-none ${view === 'full' ? 'scale-x-100' : 'scale-x-50'}`}
+        aria-hidden="true"
+      />
     </div>
   )
 }
@@ -570,10 +590,7 @@ export default function CaseStudyPage() {
                 </div>
               ))}
           </dl>
-          <div className="mt-7">
-            <ViewToggle cs={cs} view={view} />
-          </div>
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             {project.url && (
               <a
                 href={project.url}
@@ -601,6 +618,9 @@ export default function CaseStudyPage() {
         <div className={`relative ${BAND_CLASS.alpine}`}>
           <RouteProfile waypoints={waypoints} seed={7 + index * 4} />
           <div className="band-inner pb-32 pt-2 md:pb-48 md:pt-6">
+            <div className="mb-6 mt-8 md:mb-12 md:mt-0">
+              <TrailLength cs={cs} view={view} />
+            </div>
             <div className="mb-8 md:hidden">
               <RouteList waypoints={waypoints} />
             </div>

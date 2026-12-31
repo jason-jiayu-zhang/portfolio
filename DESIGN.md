@@ -360,6 +360,9 @@ One shipped project at its altitude. A cream mat (8px padding, 10px from `md`) h
 ### Switchback
 A trail between two camps: a dashed cream line (55% opacity, 1.5px, dash 2 7) that runs down, crosses diagonally to the other side and runs down again. Below `lg` it is a straight dashed line at the left. At the turn sits a camp marker, an Alpine Indigo tag in small tabular paper text with a sand tent pictogram: "Camp at 3,100 m".
 
+### Trail length (case studies)
+The choice between the quick read and the full story, at the top of the alpine band under the route profile. It is one trail in the profile's own language, not a pill or tab pair: a dashed cream line with a diamond marker at the middle (Quick read) and at the end (Full story). A 3px sand line runs to the marker being read and slides to the other in 0.6s ease-out, off under reduced motion. The current marker is filled sand with a cream label; the other is hollow with a mist label, underlined like a text link and white on hover. Labels use the `label` step, minutes are tabular. It never takes an Action fill, which belongs to "Let's talk".
+
 ### Studio stand
 Studio pieces at the treeline, arranged as a stand of trees rather than a grid. Each piece is a cream mat with 8px padding, its image at its own aspect ratio, and a caption row with the bold Action title and the tabular year in Alpine Indigo. On hover it rises 4px and takes the Studio lift shadow while the image scales to 1.04.
 
