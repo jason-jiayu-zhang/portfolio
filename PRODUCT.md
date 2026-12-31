@@ -27,6 +27,7 @@ Static React SPA deployed on Vercel (jason.zhangjiayu.com). Routes: home (hero, 
 - Stack in place: React 19, TypeScript, Vite, Tailwind 3, react-router, Lenis. Content lives in `src/data/portfolio.ts` and `src/data/about.ts`.
 - Navigation: Work, Studio, About, Resume, plus a Contact / "Let's talk" action.
 - Socials: LinkedIn, X, email, GitHub (see `BIO` in portfolio.ts).
+- Case studies open as a quick read for scanning; `?view=full` on any link (home included) opens the full story, and a toggle on the page switches. Both come from `src/data/portfolio.ts`: `quick` lines feed the quick read, `paragraphs` the full one, so edit them together.
 - Case-study template carries: role, timeline, team, At a Glance (product, goal, impact), problem framing, ideation and iteration collections, process (research, define, design).
 - Light copy edits are allowed; preserve voice and meaning.
 

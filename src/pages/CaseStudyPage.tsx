@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import NotFoundPage from './NotFoundPage'
 import Altimeter from '../descent/Altimeter'
 import type { Stop } from '../descent/Altimeter'
@@ -13,7 +13,9 @@ import { campAlt } from '../descent/terrain'
 import { FloorFooter } from '../descent/Valley'
 import { PROJECTS } from '../data/portfolio'
 import { UPDATES } from '../data/updates'
-import type { CaseStudyCallout, CaseStudyImage, CaseStudyList } from '../types/portfolio'
+import { useView } from '../utils/view'
+import type { View } from '../utils/view'
+import type { CaseStudyCallout, CaseStudyContent, CaseStudyImage, CaseStudyList } from '../types/portfolio'
 
 type Band = 'alpine' | 'treeline' | 'lake' | 'camp' | 'valley'
 type Leg = { id: string; label: string; short?: string; band: Band; waypoint?: boolean }
@@ -121,6 +123,39 @@ function Screen({ image, eager = false, caption = true }: { image: CaseStudyImag
   )
 }
 
+/** The document behind a decision, linked right under it. */
+function UpdateLink({ slug }: { slug: string }) {
+  const update = UPDATES.find((u) => u.slug === slug)
+  if (!update) return null
+  return (
+    <Link
+      viewTransition
+      to={`/case-studies/cattlelog/updates/${slug}`}
+      className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-bold text-cream underline decoration-1 underline-offset-[0.4em] hover:text-white"
+    >
+      Design update: {update.title} <Arrow up className="h-4 w-4 shrink-0" />
+    </Link>
+  )
+}
+
+function MoreUpdates({ slugs }: { slugs: string[] }) {
+  return (
+    <div className="mt-12">
+      <h3 className="max-w-[34rem] text-[1.125rem] font-bold leading-[1.35] text-cream md:text-xl">More decisions</h3>
+      <ul className="mt-5 grid max-w-[52rem] gap-4 md:grid-cols-2">
+        {UPDATES.filter((u) => slugs.includes(u.slug)).map((u) => (
+          <li key={u.slug} className="flex">
+            <Link viewTransition to={`/case-studies/cattlelog/updates/${u.slug}`} className="mat on-cream group w-full px-5 py-4 text-night">
+              <span className="block font-bold group-hover:underline">{u.title}</span>
+              <span className="mt-1 block text-[0.95rem] leading-snug">{u.dek}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 /** One leg of the route: a stop on the altimeter and an anchor target. */
 function Section({ leg, alt, children }: { leg: Leg; alt: number; children: ReactNode }) {
   // Waypoint legs repeat the profile: a dashed contour across the band, the
@@ -207,6 +242,59 @@ function LiveEmbed({ src }: { src: string }) {
   )
 }
 
+/** Minutes of prose in each view, at 225 words a minute. */
+function readMinutes(cs: CaseStudyContent, view: View) {
+  const quick = view === 'quick'
+  const story = (cs.sections ?? []).flatMap((s) =>
+    quick
+      ? [s.quick, ...(s.blocks ?? []).filter((b) => b.quick).flatMap((b) => [b.heading, b.quick])]
+      : [...(s.paragraphs ?? []), ...(s.list?.items ?? []), ...(s.after ?? []), ...(s.blocks ?? []).flatMap((b) => [b.heading, ...(b.paragraphs ?? []), ...(b.list?.items ?? []), ...(b.after ?? [])])],
+  )
+  const text = [
+    cs.lede ?? cs.executiveSummary,
+    ...(cs.facts ?? []).flat(),
+    ...(quick && cs.quickProblem ? [cs.quickProblem] : (cs.problemSpace ?? [])),
+    ...story,
+    ...cs.validation.map((v) => (typeof v === 'string' ? v : v.body)),
+    cs.resultsNote,
+    ...(cs.lessons?.items ?? []).flatMap((l) => (quick ? [l.title, l.rule] : [l.title, l.body, l.rule])),
+    ...(quick ? [] : [cs.lessons?.intro, cs.lessons?.outro, cs.roadmap]),
+  ]
+  return Math.max(1, Math.round(text.filter(Boolean).join(' ').split(/\s+/).length / 225))
+}
+
+const VIEWS: [View, string][] = [
+  ['quick', 'Quick read'],
+  ['full', 'Full story'],
+]
+
+function ViewToggle({ cs, view }: { cs: CaseStudyContent; view: View }) {
+  const navigate = useNavigate()
+  const { search, hash } = useLocation()
+  const pick = (next: View) => {
+    const params = new URLSearchParams(search)
+    params.set('view', next)
+    navigate({ search: params.toString(), hash }, { replace: true, preventScrollReset: true })
+  }
+  return (
+    <div role="group" aria-label="Case study length" className="mat on-cream inline-flex">
+      {VIEWS.map(([id, label]) => (
+        <button
+          key={id}
+          type="button"
+          aria-pressed={view === id}
+          onClick={() => pick(id)}
+          data-track="case_study_view_changed"
+          data-track-label={id}
+          className={`min-h-11 px-4 text-[0.95rem] transition-colors ${view === id ? 'bg-action font-bold text-cream' : 'text-action hover:bg-white'}`}
+        >
+          {label} <span className="tabnum text-sm font-medium">· {readMinutes(cs, id)} min</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 const BAND_CLASS: Record<Band, string> = {
   alpine: 'z-10 bg-peri-deep',
   treeline: 'z-20 bg-ground',
@@ -224,6 +312,8 @@ const EDGE: Record<Exclude<Band, 'alpine'>, 'treeline' | 'shore' | 'camp' | 'val
 export default function CaseStudyPage() {
   const { slug } = useParams<{ slug: string }>()
   const { hash } = useLocation()
+  const view = useView()
+  const quick = view === 'quick'
   const index = PROJECTS.findIndex((p) => p.id === slug)
   const project = PROJECTS[index]
   const cs = project?.caseStudy
@@ -239,22 +329,23 @@ export default function CaseStudyPage() {
 
   const legs = useMemo<Leg[]>(() => {
     if (!cs) return []
-    const story = cs.sections ?? []
+    const story = (cs.sections ?? []).filter((s) => !quick || s.quick || s.blocks?.some((b) => b.quick))
     const out: Leg[] = []
+    // The quick read leads with proof.
+    if (quick) out.push({ id: 'results', label: 'Results', band: 'alpine', waypoint: true })
     if (cs.problemSpace?.length) out.push({ id: 'problem', label: 'The Problem', short: 'Problem', band: 'alpine', waypoint: true })
     story.forEach((s, i) =>
       out.push({ id: s.id, label: s.title, short: s.nav, band: 'treeline', waypoint: Boolean(s.blocks?.length) || (i === 0 && !cs.problemSpace?.length) }),
     )
-    if (cs.systemArchitecture?.length) out.push({ id: 'built', label: 'How it works', band: 'treeline' })
-    out.push({ id: 'results', label: 'Results', band: 'lake', waypoint: true })
-    if (cs.figmaActivityEmbedUrl) out.push({ id: 'live', label: 'Live activity', short: 'Live', band: 'lake' })
+    if (!quick && cs.systemArchitecture?.length) out.push({ id: 'built', label: 'How it works', band: 'treeline' })
+    if (!quick) out.push({ id: 'results', label: 'Results', band: 'lake', waypoint: true })
+    if (!quick && cs.figmaActivityEmbedUrl) out.push({ id: 'live', label: 'Live activity', short: 'Live', band: 'lake' })
     if (cs.lessons) out.push({ id: 'lessons', label: 'What I learned', short: 'Learned', band: 'camp', waypoint: true })
-    if (cs.roadmap) out.push({ id: 'roadmap', label: "What's next", band: 'camp' })
-    if (project?.id === 'cattlelog') out.push({ id: 'thinking', label: 'Design thinking', short: 'Thinking', band: 'camp', waypoint: true })
+    if (!quick && cs.roadmap) out.push({ id: 'roadmap', label: "What's next", band: 'camp' })
     if (screens.length) out.push({ id: 'screens', label: 'Screens', band: 'valley' })
     out.push({ id: 'next', label: 'Next ascent', band: 'valley' })
     return out
-  }, [cs, screens, project])
+  }, [cs, screens, quick])
 
   // The route steps down evenly from the camp to the valley floor.
   const altOf = useMemo(() => {
@@ -288,6 +379,8 @@ export default function CaseStudyPage() {
   const prev = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length]
   const lede = cs.lede ?? cs.glance?.impact ?? cs.executiveSummary
   const long = project.slug.length > 9
+  // Carried to the next case study so a copied address keeps the length.
+  const search = quick ? '' : '?view=full'
   const legsIn = (band: Band) => legs.filter((l) => l.band === band)
 
   const facts: [string, string | undefined][] = [
@@ -303,19 +396,29 @@ export default function CaseStudyPage() {
     if (story)
       return (
         <Section key={leg.id} leg={leg} alt={alt}>
-          <Prose paragraphs={story.paragraphs} list={story.list} after={story.after} />
-          {story.blocks?.map((b) => (
-            <div key={b.heading} className="mt-12">
+          {quick ? (
+            <Prose paragraphs={story.quick ? [story.quick] : undefined} />
+          ) : (
+            <Prose paragraphs={story.paragraphs} list={story.list} after={story.after} />
+          )}
+          {story.blocks?.filter((b) => !quick || b.quick).map((b) => (
+            <div key={b.heading} className={quick ? 'mt-9' : 'mt-12'}>
               <h3 className="max-w-[34rem] text-[1.125rem] font-bold leading-[1.35] text-cream md:text-xl">{b.heading}</h3>
-              <Prose paragraphs={b.paragraphs} list={b.list} after={b.after} className="mt-3" />
-              {b.callouts && <Callouts items={b.callouts} />}
+              {quick ? (
+                <Prose paragraphs={[b.quick!]} className="mt-2" />
+              ) : (
+                <Prose paragraphs={b.paragraphs} list={b.list} after={b.after} className="mt-3" />
+              )}
+              {!quick && b.callouts && <Callouts items={b.callouts} />}
               {b.image && (
                 <div className="mt-7 max-w-[52rem]">
                   <Screen image={b.image} />
                 </div>
               )}
+              {b.update && <UpdateLink slug={b.update} />}
             </div>
           ))}
+          {story.moreUpdates && <MoreUpdates slugs={story.moreUpdates} />}
         </Section>
       )
 
@@ -323,8 +426,8 @@ export default function CaseStudyPage() {
       case 'problem':
         return (
           <Section key={leg.id} leg={leg} alt={alt}>
-            <Prose paragraphs={cs.problemSpace} />
-            {cs.problemCallouts && <Callouts items={cs.problemCallouts} />}
+            <Prose paragraphs={quick && cs.quickProblem ? [cs.quickProblem] : cs.problemSpace} />
+            {!quick && cs.problemCallouts && <Callouts items={cs.problemCallouts} />}
           </Section>
         )
       case 'built':
@@ -354,7 +457,7 @@ export default function CaseStudyPage() {
               })}
             </ul>
             {cs.resultsNote && <p className="mt-5 max-w-[34rem] text-sm leading-relaxed text-mist">{cs.resultsNote}</p>}
-            {cs.analyticsEmbedUrl && (
+            {!quick && cs.analyticsEmbedUrl && (
               <figure className="mt-10 max-w-[52rem]">
                 <div className="mat on-cream relative h-[400px] w-full overflow-hidden bg-white" style={{ colorScheme: 'only light' }}>
                   <iframe
@@ -398,13 +501,13 @@ export default function CaseStudyPage() {
       case 'lessons':
         return (
           <Section key={leg.id} leg={leg} alt={alt}>
-            {cs.lessons!.intro && <Prose paragraphs={[cs.lessons!.intro]} />}
-            <ol className="mt-10 space-y-12">
+            {!quick && cs.lessons!.intro && <Prose paragraphs={[cs.lessons!.intro]} />}
+            <ol className={quick ? 'mt-2 space-y-7' : 'mt-10 space-y-12'}>
               {cs.lessons!.items.map((l) => (
                 <li key={l.title}>
                   <h3 className="max-w-[34rem] text-[1.125rem] font-bold leading-[1.35] text-cream md:text-xl">{l.title}</h3>
-                  <p className="cs-prose mt-2 text-paper">{l.body}</p>
-                  {l.rule && (
+                  <p className="cs-prose mt-2 text-paper">{quick ? (l.rule ?? l.body) : l.body}</p>
+                  {!quick && l.rule && (
                     <p className="mat on-cream mt-5 max-w-[34rem] px-5 py-4 text-[0.95rem] leading-snug text-night">
                       <strong className="font-bold">The rule now: </strong>
                       {l.rule}
@@ -413,7 +516,7 @@ export default function CaseStudyPage() {
                 </li>
               ))}
             </ol>
-            {cs.lessons!.outro && <Prose paragraphs={[cs.lessons!.outro]} className="mt-10" />}
+            {!quick && cs.lessons!.outro && <Prose paragraphs={[cs.lessons!.outro]} className="mt-10" />}
           </Section>
         )
       case 'roadmap':
@@ -423,34 +526,6 @@ export default function CaseStudyPage() {
               <strong className="font-bold">Next up: </strong>
               {cs.roadmap}
             </p>
-          </Section>
-        )
-      case 'thinking':
-        return (
-          <Section key={leg.id} leg={leg} alt={alt}>
-            <p className="cs-prose text-paper">
-              See actual examples: the documents I wrote at AggieWorks, with the problem, the evidence and the designs behind each change.
-            </p>
-            <ul className="mt-6 grid max-w-[52rem] gap-4 md:grid-cols-2">
-              {['grade-and-comparison-headers', 'catalog-user-flow', 'filters-and-header', 'landing-page'].map((slug) => {
-                const u = UPDATES.find((d) => d.slug === slug)!
-                return (
-                  <li key={slug} className="flex">
-                    <Link viewTransition to={`/case-studies/cattlelog/updates/${slug}`} className="mat on-cream group w-full px-5 py-4 text-night">
-                      <span className="block font-bold group-hover:underline">{u.title}</span>
-                      <span className="mt-1 block text-[0.95rem] leading-snug">{u.dek}</span>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-            <Link
-              viewTransition
-              to="/case-studies/cattlelog/updates"
-              className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-bold text-cream underline decoration-1 underline-offset-[0.4em] hover:text-white"
-            >
-              All {UPDATES.length} design updates <Arrow up className="h-4 w-4" />
-            </Link>
           </Section>
         )
       case 'screens':
@@ -495,25 +570,30 @@ export default function CaseStudyPage() {
                 </div>
               ))}
           </dl>
-          {project.url && (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener"
-              className="mat on-cream mt-7 inline-flex min-h-11 items-center gap-2 px-5 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-action transition-colors hover:bg-white"
-            >
-              Visit {project.title} <Arrow up className="h-4 w-4" />
-            </a>
-          )}
-          {project.id === 'cattlelog' && (
-            <Link
-              viewTransition
-              to="/case-studies/cattlelog/updates"
-              className="mat on-cream ml-3 mt-7 inline-flex min-h-11 items-center gap-2 px-5 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-action transition-colors hover:bg-white"
-            >
-              Design updates <Arrow up className="h-4 w-4" />
-            </Link>
-          )}
+          <div className="mt-7">
+            <ViewToggle cs={cs} view={view} />
+          </div>
+          <div className="mt-5 flex flex-wrap gap-3">
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener"
+                className="mat on-cream inline-flex min-h-11 items-center gap-2 px-5 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-action transition-colors hover:bg-white"
+              >
+                Visit {project.title} <Arrow up className="h-4 w-4" />
+              </a>
+            )}
+            {project.id === 'cattlelog' && (
+              <Link
+                viewTransition
+                to="/case-studies/cattlelog/updates"
+                className="mat on-cream inline-flex min-h-11 items-center gap-2 px-5 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-action transition-colors hover:bg-white"
+              >
+                Design updates <Arrow up className="h-4 w-4" />
+              </Link>
+            )}
+          </div>
         </div>
       </header>
 
@@ -560,7 +640,7 @@ export default function CaseStudyPage() {
                     leg.id === 'next' ? (
                       <section key="next" id="next" data-alt={altOf.get('next')} tabIndex={-1} aria-labelledby="next-h" className="cs-stop outline-none">
                         <h2 id="next-h" className={`wordmark !text-sand ${next.slug.length > 9 ? 'text-[clamp(2.8rem,8vw,6rem)]' : 'text-[clamp(3.6rem,11vw,8.5rem)]'}`}>
-                          <Link to={`/case-studies/${next.id}`} className="inline-flex items-baseline gap-[0.15em] transition-colors hover:!text-cream">
+                          <Link to={{ pathname: `/case-studies/${next.id}`, search }} className="inline-flex items-baseline gap-[0.15em] transition-colors hover:!text-cream">
                             <span className="sr-only-x">Next ascent: </span>
                             {next.slug}
                             <Arrow className="h-[0.42em] w-[0.42em] shrink-0" />
@@ -570,8 +650,18 @@ export default function CaseStudyPage() {
                           Next ascent, camp at {fmt.format(campAlt((index + 1) % PROJECTS.length))} m. {next.subtitle}.
                         </p>
                         <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-2">
+                          {quick && (
+                            <Link
+                              to="?view=full"
+                              data-track="case_study_view_changed"
+                              data-track-label="full"
+                              className="inline-flex min-h-11 items-center text-[0.95rem] font-bold text-cream underline decoration-1 underline-offset-[0.4em] hover:text-white"
+                            >
+                              Read the full {project.title} story
+                            </Link>
+                          )}
                           <Link
-                            to={`/case-studies/${prev.id}`}
+                            to={{ pathname: `/case-studies/${prev.id}`, search }}
                             className="inline-flex min-h-11 items-center text-[0.95rem] font-bold text-cream underline decoration-1 underline-offset-[0.4em] hover:text-white"
                           >
                             Back to {prev.title}

@@ -36,6 +36,8 @@ export interface CaseStudyContent {
   facts?: [string, string][]
   /** User and technical challenges — 2–4 sentences each */
   problemSpace?: string[]
+  /** The problem in a sentence, for the quick read */
+  quickProblem?: string
   /** Design-to-code transition: design system, component parity, frontend stack */
   systemArchitecture?: string[]
   /** Evidence lines; a `figure` is set large beside its sentence (the sentence still carries the number) */
@@ -80,18 +82,26 @@ export interface CaseStudySection {
   title: string
   /** Short label for the altimeter rail (about 12 characters at most) */
   nav?: string
+  /** One or two sentences for the quick read; without this or quick blocks, the section shows only in full */
+  quick?: string
   paragraphs?: string[]
   list?: CaseStudyList
   /** Paragraphs rendered after the list */
   after?: string[]
   blocks?: {
     heading: string
+    /** One or two sentences for the quick read; without it, the block shows only in full */
+    quick?: string
     paragraphs?: string[]
     list?: CaseStudyList
     after?: string[]
     callouts?: CaseStudyCallout[]
     image?: CaseStudyImage
+    /** Slug of the design update that documents this decision */
+    update?: string
   }[]
+  /** Slugs of further design updates, listed as cards after the blocks */
+  moreUpdates?: string[]
 }
 
 export interface CaseStudyLesson {
