@@ -10,7 +10,8 @@
  *
  * Events, besides PostHog's own pageviews, clicks and heatmaps:
  *   resume_opened, email_clicked, email_copied, outbound_link_clicked
- *   content_opened (case study, note, studio piece), read_depth
+ *   content_opened (case study with its view, note, studio piece), read_depth
+ *   case_study_view_changed (quick or full)
  *   section_reached (with via: position, scroll or jump), section_jumped
  *   page_exited (how the page was left, last section, active seconds,
  *     seconds per section), embed_engaged, page_printed
@@ -18,6 +19,7 @@
  */
 import type { PostHog } from 'posthog-js'
 import { BIO } from '../data/portfolio'
+import { currentView } from './view'
 
 const KEY = import.meta.env.VITE_POSTHOG_KEY as string | undefined
 // Production only: no localhost, preview deploys or the resume PDF build.
@@ -288,7 +290,7 @@ export function trackPage(path: string) {
   const content = contentOf(path)
   if (content) {
     const link = lastLink && !lastLink.outbound && lastLink.path === path && now() - lastLink.at < LINK_WINDOW_MS ? lastLink : null
-    track('content_opened', { ...content, from, link_area: link?.area, link_label: link?.label, via: back ? 'back' : link ? 'link' : from === 'landing' ? 'landing' : 'other' })
+    track('content_opened', { ...content, view: content.type === 'case_study' ? currentView() : undefined, from, link_area: link?.area, link_label: link?.label, via: back ? 'back' : link ? 'link' : from === 'landing' ? 'landing' : 'other' })
   }
   // A short piece fits the screen and never scrolls, so look once regardless.
   window.clearTimeout(dwellTimer)

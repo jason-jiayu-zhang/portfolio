@@ -47,7 +47,7 @@ export const TIMELINE: TimelineEntry[] = [
     org: 'Cattlelog (AggieWorks)',
     tags: ['Full-Stack Engineering', 'UI/UX Design', 'Product'],
     detail:
-      'Own the UI, the design system and the frontend build of features for Cattlelog, a UC Davis course and professor catalog reaching over 15,000 users a quarter (65,000+ cumulative). I read and write the React frontend directly, and use AI tools for Figma-to-code translation and navigating nested code.',
+      'Own the UI, the design system and the frontend build of features for Cattlelog, a UC Davis course and professor catalog reaching over 15,000 users a quarter (70,000+ cumulative). I read and write the React frontend directly, and use AI tools for Figma-to-code translation and navigating nested code.',
   },
   {
     period: 'Jan 2026 – Present',

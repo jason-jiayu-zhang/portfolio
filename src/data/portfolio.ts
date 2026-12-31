@@ -58,11 +58,11 @@ export const PROJECTS: Project[] = [
     accentColor: '#9cd5f8',
     badge: '15,000+ QAU',
     timeline: 'Mar 2025 – Present',
-    team: '2 PMs, 1 designer (me), 5 SWEs, 1 PMM at AggieWorks',
+    team: '1 PM, 2 product designers, 1 graphic designer, 3 SWEs, 1 PMM at AggieWorks',
     tagline: 'A course and professor catalog for UC Davis',
     metrics: [
       { label: 'Quarterly Active Users', value: '15,000+' },
-      { label: 'Cumulative Users', value: '65,000+' },
+      { label: 'Cumulative Users', value: '70,000+' },
     ],
     narrative: [
       'Cattlelog is a course and professor catalog for UC Davis that combines professor reviews, grade distributions and official course data.',
@@ -71,8 +71,8 @@ export const PROJECTS: Project[] = [
     status: 'live',
     caseStudy: {
       executiveSummary:
-        'Cattlelog reaches over 15,000 users a quarter (65,000+ cumulative) at UC Davis with growth of 109% comparing the first five weeks of Fall 2026 to the same period in Fall 2025.',
-      lede: 'Cattlelog reaches over 15,000 users a quarter (65,000+ cumulative) at UC Davis with growth of 109% comparing the first five weeks of Fall 2026 to the same period in Fall 2025.',
+        'Cattlelog reaches over 15,000 users a quarter (70,000+ cumulative) at UC Davis with growth of 109% comparing the first five weeks of Fall 2026 to the same period in Fall 2025.',
+      lede: 'Cattlelog reaches over 15,000 users a quarter (70,000+ cumulative) at UC Davis with growth of 109% comparing the first five weeks of Fall 2026 to the same period in Fall 2025.',
       facts: [
         [
           'What it is',
@@ -83,6 +83,7 @@ export const PROJECTS: Project[] = [
           'A UC Davis student organization building products by students, for students, to improve the campus experience.',
         ],
       ],
+      quickProblem: 'Planning a quarter at UC Davis meant switching between six web pages, and sources such as Rate My Professor lack grade distributions and course-specific information.',
       problemSpace: [
         'Planning a quarter at UC Davis meant switching between six different web pages to learn about courses, and most students chose by word of mouth.',
         "Existing sources such as Rate My Professor sort ratings by professor, unable to help users discover courses. They also lack grade distributions, course-specific information and professor summaries for a wider breadth of information. Those gaps are what Cattlelog is built on, and they are the reason a student would switch. Course, grade and professor data comes from official UC Davis sources.",
@@ -90,6 +91,7 @@ export const PROJECTS: Project[] = [
       sections: [
         {
           id: 'owned',
+          quick: 'The UI, the design system and the frontend build of every feature since March 2025, plus the entire blog.',
           title: 'What I owned',
           nav: 'Owned',
           paragraphs: [
@@ -99,6 +101,7 @@ export const PROJECTS: Project[] = [
         },
         {
           id: 'process',
+          quick: 'Behavior over opinion. 50+ interviews surface the pain points, then analytics and session replays show what people actually do.',
           title: 'How I decide',
           paragraphs: [
             'Behavior over opinion. Since joining, I\'ve ran over 50 interviews. Through these, I\'ve found that people are good at expressing what they dislike, which I distill into pain points. However I use real analytics and session replays to tell me what people actually do, and when the two disagree I trust behavior.',
@@ -111,6 +114,8 @@ export const PROJECTS: Project[] = [
           blocks: [
             {
               heading: 'Put grade distributions inside the course and professor pages',
+              quick: 'Students wanted grades while looking at a course or professor, so I moved them there and reworked the hierarchy to fit. Viewed about 217,000 times since launch.',
+              update: 'catalog-user-flow',
               paragraphs: [
                 'Grade data lived in two places, each with a different UX. My read was that students wanted grades while looking at a course or a professor, not on a separate page, so I moved grade distributions directly into the course and professor pages.',
                 'The cost was density. Those pages now carried far more information, so I reworked the hierarchy and used line charts and histograms to separate the kinds of numbers. Grade distributions have been viewed about 217,000 times since launch.',
@@ -118,12 +123,16 @@ export const PROJECTS: Project[] = [
             },
             {
               heading: 'Fix a landing page people left',
+              quick: 'Its buttons had almost no use compared to search, so I put search first and surfaced new features up front.',
+              update: 'landing-page',
               paragraphs: [
                 "Analytics showed the landing page's buttons had almost no use compared to search, and many visitors left within the first few pages. I redesigned the landing page to put search first and surface new features up front.",
               ],
             },
             {
               heading: 'Reshape a feature that grew traffic but missed the goal',
+              quick: 'Cooked Course Comparison brought in traffic, but people used it to compare courses side by side. I refactored it into the Comparison Tool, used 8,105 times by 2,780 users.',
+              update: 'grade-and-comparison-headers',
               paragraphs: [
                 "Cooked Course Comparison was a social feature where students shared their quarter schedule and got a difficulty rating based on professor reviews and unit count. It brought in traffic, but users preferred to use it to compare courses side-by-side instead. I refactored it into the Comparison Tool, which lets students compare courses and professors side by side on ratings, grade distributions and requirements without comparing against other people. It has been used 8,105 times by 2,780 users.",
               ],
@@ -134,9 +143,11 @@ export const PROJECTS: Project[] = [
               },
             },
           ],
+          moreUpdates: ['write-a-review', 'filters-and-header', 'search-bar', 'brand-guidelines', 'cattleblog'],
         },
         {
           id: 'design-system',
+          quick: 'Reusable components and a record of past decisions are why new features take me far less time to ship now.',
           title: 'The design system',
           nav: 'System',
           paragraphs: [
@@ -148,7 +159,7 @@ export const PROJECTS: Project[] = [
       validation: [
         {
           figure: '15,000+',
-          body: 'Quarterly active users (65,000+ cumulative), averaged from Fall 2025 to the present.',
+          body: 'Quarterly active users (70,000+ cumulative), averaged from Fall 2025 to the present.',
         },
         { figure: '109%', body: 'Growth Fall over Fall, comparing the first five weeks of instruction: 4,010 to 8,370 users.' },
         {
@@ -157,7 +168,7 @@ export const PROJECTS: Project[] = [
         },
       ],
       resultsNote:
-        'Users are anonymous browser IDs, so one person on two devices counts twice. The returning rate is likely conservative for the same reason. PostHog data as of Oct 26, 2026.',
+        'Users are anonymous browser IDs, so one person on two devices counts twice. The returning rate is likely conservative for the same reason. PostHog data as of Oct 26, 2026; cumulative users as of Dec 2026.',
       lessons: {
         intro:
           'I started on Cattlelog as a newer designer, and most of what I know about hierarchy, scope and hierarchy I learned by getting it wrong in front of real users.',
@@ -257,6 +268,7 @@ export const PROJECTS: Project[] = [
       sections: [
         {
           id: 'why',
+          quick: 'I spend a lot of time experimenting in Figma and wanted a way to show that I put in the hours I say I do.',
           title: 'Why I built it',
           nav: 'Why I built',
           paragraphs: [
@@ -275,6 +287,7 @@ export const PROJECTS: Project[] = [
         },
         {
           id: 'signal',
+          quick: 'Whether you showed up, not how much you produced. It counts saved versions, not hours.',
           title: 'What the signal means',
           nav: 'The signal',
           paragraphs: [
@@ -289,6 +302,7 @@ export const PROJECTS: Project[] = [
           blocks: [
             {
               heading: 'An embed editor, not an analytics dashboard',
+              quick: 'I rejected a fuller dashboard: in my interviews and surveys, nobody cared about insights beyond the embeds, which are also the easiest thing to add to a case study.',
               paragraphs: [
                 "I rejected a fuller analytics dashboard for three reasons: it would bloat the product and make it hard to position, the data Figma's API provides probably wasn't enough for good analysis, and through my interviews and surveys I found that nobody cared about insights beyond the embeds, which are also the easiest thing to add to a case study.",
                 'Today the app includes some insights, but it remains primarily an embed editor.',
@@ -296,6 +310,7 @@ export const PROJECTS: Project[] = [
             },
             {
               heading: 'Rebuild the UI around reading order',
+              quick: "My first floating-card dashboard didn't suit the user flows. The new one tells people where to look first, second and last.",
               paragraphs: [
                 "My first designs leaned on trends like glassmorphism, and the dashboard was a set of floating cards that didn't suit the user flows. I rebuilt it as a clearer dashboard, still scoped to the embed editor, with a reading order that tells people where to look first, second and last.",
               ],
@@ -314,6 +329,7 @@ export const PROJECTS: Project[] = [
           blocks: [
             {
               heading: "A sync that doesn't miss recent history",
+              quick: 'Each check goes newest-first and stops at the first version it already has, so rate limits no longer lose recent activity.',
               paragraphs: [
                 'During development, rate limits kept restarting the sync from the beginning, which caused me to miss data. Now each check goes newest-first and stops at the first version it already has, so recent activity is never lost, even when a burst of edits spans more than one page.',
                 'Older history backfills in resumable pages with a saved cursor, so a rate limit no longer restarts it.',
@@ -327,6 +343,7 @@ export const PROJECTS: Project[] = [
             },
             {
               heading: 'Hosting is a design constraint',
+              quick: "The sync needs a server that stays up. Render's free tier plus cron-job.org does that at no cost.",
               paragraphs: [
                 "Because the sync is a long-running, stateful process, Vercel's serverless model and cron limits held it to a daily sync. Railway ran it as a real server, but the free plan's usage, uptime and feature limits got in the way.",
                 "Render's free tier plus cron-job.org gave me a server that stays up, with a keep-warm ping so it doesn't sleep, at no cost.",
@@ -334,6 +351,7 @@ export const PROJECTS: Project[] = [
             },
             {
               heading: 'Ask Figma for as little access as possible',
+              quick: 'The production sync reads file metadata and version history, not file contents.',
               paragraphs: [
                 'The production sync reads file metadata and version history rather than requesting access to file contents.',
               ],
@@ -342,6 +360,7 @@ export const PROJECTS: Project[] = [
         },
         {
           id: 'ai',
+          quick: "AI tools write the implementation. I decide what the product is and isn't, art-direct the UI and verify its behavior against real data.",
           title: 'How I work with AI',
           nav: 'With AI',
           paragraphs: [
@@ -428,6 +447,7 @@ export const PROJECTS: Project[] = [
         ['Scope', 'Public website, brand identity, event marketing and reusable Figma templates.'],
         ['Note', 'The live site has since been rebuilt by later club members and no longer reflects these designs. Everything shown here is from my original Figma files.'],
       ],
+      quickProblem: "Most students don't know what product management is, and as the only designer I had to give the club one identity without becoming a bottleneck.",
       problemSpace: [
         "Most students who visit a university product club website don't intuitively know what product management is, so explaining what Product Space does without first grounding the discipline loses them.",
         'At the same time, as the sole designer on the board, I needed to give the club a coherent identity across flyers, social posts, pitch decks and the website without becoming a bottleneck for every graphic.',
@@ -439,6 +459,7 @@ export const PROJECTS: Project[] = [
           blocks: [
             {
               heading: 'Anchor the hero in campus marketing, then teach PM in sequence',
+              quick: 'Most visitors arrive from flyers or social posts, so the first screen matches them. The page then explains what product management is before the fellowship.',
               paragraphs: [
                 "Most visitors arrive from flyers or social posts, so I matched the first screen to the marketing materials I had already designed, which reassures them right away that they're in the right place.",
                 'From there, the page explains what product management is in a short paragraph that interacts as you scroll, then ties the fellowship timeline to the PM concepts fellows actually cover.',
@@ -446,6 +467,7 @@ export const PROJECTS: Project[] = [
             },
             {
               heading: 'Lead with community, back it up with real capstone work',
+              quick: 'Event and retreat photos show the people inside the club, and past capstone projects show real, shipped work.',
               paragraphs: [
                 'We had to decide whether to brand Product Space as a buttoned-up professional org or a student community. I leaned into community, using event photos, group shots and retreat pictures to show the people inside the club, since PM is as much about the people building the product as the product itself.',
                 'To balance that warmth with credibility, I paired the photography with past capstone projects so prospective fellows and partners could see real, shipped work.',
@@ -453,6 +475,7 @@ export const PROJECTS: Project[] = [
             },
             {
               heading: 'Build a Figma system any board member could use',
+              quick: 'A tokenized library of templates for posts, flyers, decks and slides, with specs that let club engineers build the website without ambiguity.',
               paragraphs: [
                 "Because I was the only designer on the board, one-off designs wouldn't survive turnover from quarter to quarter. I built a tokenized Figma library of reusable templates for social posts, flyers, decks and workshop slides, along with detailed component specs and margins so club engineers could build the website without ambiguity.",
               ],
@@ -535,6 +558,7 @@ export const PROJECTS: Project[] = [
         "Spot took first place among more than 20 teams at UC Davis's second annual Product Convention, a 24-hour product pitch competition.",
       lede: "Spot took first place among more than 20 teams at UC Davis's second annual Product Convention, a 24-hour product pitch competition. I led the feature set and product direction, and owned the UX, the design system and the pitch design.",
       facts: [['Prompt', 'Ideate a product that improves the education experience of a student.']],
+      quickProblem: 'Students walk between study spots that may or may not have free seats, and those 5 to 15 minutes a day add up.',
       problemSpace: [
         'The idea came from the team, after we asked friends for small pet peeves about university life and chose the one small enough to solve well in 24 hours: finding a good study spot.',
         'Students walk between locations that may or may not have free seats, and those 5 to 15 minutes a day add up to hours.',
@@ -542,6 +566,7 @@ export const PROJECTS: Project[] = [
       sections: [
         {
           id: 'research',
+          quick: 'Of 50+ survey responses, 87% have left a study spot because it was too crowded or noisy, and 82.6% wanted availability tracking.',
           title: 'Research',
           paragraphs: ['We collected over 50 responses to a survey the team wrote and I helped shape.'],
           list: {
@@ -559,6 +584,7 @@ export const PROJECTS: Project[] = [
           blocks: [
             {
               heading: 'Cut unfeasible tracking to focus on the core pitch',
+              quick: 'We cut Bluetooth sensing and hardware from v1, and scoped the pitch to foot-traffic trends, one-tap check-ins, ratings and reviews.',
               paragraphs: [
                 'High-precision location ideas like Bluetooth device-to-device sensing, facility sensors and physical hardware weren’t feasible to build or prove in 24 hours, so we cut them from v1 and framed them as future roadmap items.',
                 'Instead, we scoped the pitch to geofencing: foot-traffic trends from existing data sources, one-tap check-ins when you arrive at a spot, and ratings and reviews, matching the features survey respondents asked for.',
@@ -566,12 +592,14 @@ export const PROJECTS: Project[] = [
             },
             {
               heading: 'Solve the cold start by hand',
+              quick: 'A crowdsourced product has no data on day one, so we planned to seed the first locations by hand.',
               paragraphs: [
                 'A crowdsourced product has no data on day one, so we planned to seed the initial catalog by hand with locations the team gathered, then rely on user-submitted spots to grow coverage over time.',
               ],
             },
             {
               heading: 'Take a privacy position',
+              quick: 'In the pitch, no history connects an account to where a person was. This was a design principle, not a shipped system.',
               paragraphs: [
                 "In the pitch, Spot stores no history that connects an account to where a person physically was. It works from a list of locations, so the data can't be used to find a specific person, and favorites and reviews are choices users make explicitly.",
                 'This was a design principle in the pitch, not a shipped system.',
@@ -579,6 +607,7 @@ export const PROJECTS: Project[] = [
             },
             {
               heading: 'Flows that end at a destination',
+              quick: 'Every flow ends at a study spot rather than a dead end, so people stay in the core loop of finding and going.',
               paragraphs: [
                 'I designed every flow to end at a destination, a study spot, rather than a dead end, so people stay in the core loop of finding and going. Alongside the flows, I defined the brand and built reusable Figma components.',
               ],
@@ -587,6 +616,7 @@ export const PROJECTS: Project[] = [
         },
         {
           id: 'why-we-won',
+          quick: 'We picked a specific, everyday problem solvable at the scale of a single product.',
           title: 'Why the pitch worked',
           nav: 'The pitch',
           paragraphs: [
@@ -595,6 +625,7 @@ export const PROJECTS: Project[] = [
         },
         {
           id: 'redesign',
+          quick: 'Nearly a year later I refreshed the branding, standardized the components and tightened the hierarchy on the map and search views.',
           title: 'The redesign',
           paragraphs: [
             'Spot was my first product design project, and nearly a year later I redesigned it to drop the 24-hour pitch constraints and focus on UI craft. I refreshed the branding and standardized components across the app so every button, dropdown and control looked and behaved consistently instead of varying from screen to screen.',

@@ -27,6 +27,7 @@ Static React SPA deployed on Vercel (jason.zhangjiayu.com). Routes: home (hero, 
 - Stack in place: React 19, TypeScript, Vite, Tailwind 3, react-router, Lenis. Content lives in `src/data/portfolio.ts` and `src/data/about.ts`.
 - Navigation: Work, Studio, About, Resume, plus a Contact / "Let's talk" action.
 - Socials: LinkedIn, X, email, GitHub (see `BIO` in portfolio.ts).
+- Case studies open as a quick read for scanning; `?view=full` on any link (home included) opens the full story, and a toggle on the page switches. Both come from `src/data/portfolio.ts`: `quick` lines feed the quick read, `paragraphs` the full one, so edit them together.
 - Case-study template carries: role, timeline, team, At a Glance (product, goal, impact), problem framing, ideation and iteration collections, process (research, define, design).
 - Light copy edits are allowed; preserve voice and meaning.
 
@@ -38,7 +39,7 @@ Static React SPA deployed on Vercel (jason.zhangjiayu.com). Routes: home (hero, 
 
 ## Evidence on Hand
 
-User confirmed as accurate: Cattlelog 55,000+ users (case study) / 40,000+ UC Davis students (timeline copy), Fimanu 100 users, 50+ formal user interviews, Posthog finding of under 0.5% of sessions using the "Cooked Comparison" feature with 90% of that use unintentional. Assets: `public/images/projects`, `public/images/mountains`, `public/images/experiments`, headshots (`jason-*.webp`), `public/Resume.pdf`, `public/favicon.svg`. Note the 55,000 vs 40,000 figures describe different things (users vs active students); keep each where it was used.
+User confirmed as accurate: Cattlelog 70,000+ cumulative users (as of Dec 2026) / 40,000+ UC Davis students (timeline copy), Fimanu 100 users, 50+ formal user interviews, Posthog finding of under 0.5% of sessions using the "Cooked Comparison" feature with 90% of that use unintentional. Assets: `public/images/projects`, `public/images/mountains`, `public/images/experiments`, headshots (`jason-*.webp`), `public/Resume.pdf`, `public/favicon.svg`. Note the 70,000 vs 40,000 figures describe different things (users vs active students); keep each where it was used.
 
 ## Product Principles
 
