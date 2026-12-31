@@ -21,7 +21,7 @@ export const RESUME = {
   experience: [
     {
       org: 'Figma',
-      role: 'Campus Ambassador',
+      role: 'Campus Leader',
       period: 'Jul 2025 – Present',
       points: [
         'Founded the first Figma campus chapter at UC Davis and reached 1,000+ students from 20+ majors with workshops on design systems and rapid prototyping.',
@@ -33,7 +33,7 @@ export const RESUME = {
       role: 'Design Engineer',
       period: 'Mar 2025 – Present',
       points: [
-        'Built the design system behind Cattlelog (40,000+ users) in React, TypeScript, and Tailwind CSS on Headless UI and Radix UI primitives, with components kept in sync with the Figma design tokens.',
+        'Built the design system behind Cattlelog (70,000+ users) in React, TypeScript, and Tailwind CSS on Headless UI and Radix UI primitives, with components kept in sync with the Figma design tokens.',
         'Built a library of accessible components, including Framer Motion micro-interactions and Recharts grade-distribution charts; with a Vite build pipeline, it cut frontend delivery time by 30%.',
         'Improved performance and search discovery by 25% with TanStack Virtual for long lists and TanStack Query for data fetching, and confirmed the gains in PostHog analytics.',
       ],
