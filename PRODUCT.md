@@ -39,7 +39,7 @@ Static React SPA deployed on Vercel (jason.zhangjiayu.com). Routes: home (hero, 
 
 ## Evidence on Hand
 
-User confirmed as accurate: Cattlelog 55,000+ users (case study) / 40,000+ UC Davis students (timeline copy), Fimanu 100 users, 50+ formal user interviews, Posthog finding of under 0.5% of sessions using the "Cooked Comparison" feature with 90% of that use unintentional. Assets: `public/images/projects`, `public/images/mountains`, `public/images/experiments`, headshots (`jason-*.webp`), `public/Resume.pdf`, `public/favicon.svg`. Note the 55,000 vs 40,000 figures describe different things (users vs active students); keep each where it was used.
+User confirmed as accurate: Cattlelog 70,000+ cumulative users (as of Dec 2026) / 40,000+ UC Davis students (timeline copy), Fimanu 100 users, 50+ formal user interviews, Posthog finding of under 0.5% of sessions using the "Cooked Comparison" feature with 90% of that use unintentional. Assets: `public/images/projects`, `public/images/mountains`, `public/images/experiments`, headshots (`jason-*.webp`), `public/Resume.pdf`, `public/favicon.svg`. Note the 70,000 vs 40,000 figures describe different things (users vs active students); keep each where it was used.
 
 ## Product Principles
 

@@ -45,7 +45,7 @@ export default function HomePage() {
               To discover every peak of design.
             </p>
             <p className="mt-5 w-0 min-w-full text-base text-night md:text-lg">
-              I'm a product designer, engineer, and manager, shipping products for over 65,000 users.
+              I'm a product designer, engineer, and manager, shipping products for over 70,000 users.
             </p>
           </div>
         </div>

@@ -58,11 +58,11 @@ export const PROJECTS: Project[] = [
     accentColor: '#9cd5f8',
     badge: '15,000+ QAU',
     timeline: 'Mar 2025 – Present',
-    team: '2 PMs, 1 designer (me), 5 SWEs, 1 PMM at AggieWorks',
+    team: '1 PM, 2 product designers, 1 graphic designer, 3 SWEs, 1 PMM at AggieWorks',
     tagline: 'A course and professor catalog for UC Davis',
     metrics: [
       { label: 'Quarterly Active Users', value: '15,000+' },
-      { label: 'Cumulative Users', value: '65,000+' },
+      { label: 'Cumulative Users', value: '70,000+' },
     ],
     narrative: [
       'Cattlelog is a course and professor catalog for UC Davis that combines professor reviews, grade distributions and official course data.',
@@ -71,8 +71,8 @@ export const PROJECTS: Project[] = [
     status: 'live',
     caseStudy: {
       executiveSummary:
-        'Cattlelog reaches over 15,000 users a quarter (65,000+ cumulative) at UC Davis with growth of 109% comparing the first five weeks of Fall 2026 to the same period in Fall 2025.',
-      lede: 'Cattlelog reaches over 15,000 users a quarter (65,000+ cumulative) at UC Davis with growth of 109% comparing the first five weeks of Fall 2026 to the same period in Fall 2025.',
+        'Cattlelog reaches over 15,000 users a quarter (70,000+ cumulative) at UC Davis with growth of 109% comparing the first five weeks of Fall 2026 to the same period in Fall 2025.',
+      lede: 'Cattlelog reaches over 15,000 users a quarter (70,000+ cumulative) at UC Davis with growth of 109% comparing the first five weeks of Fall 2026 to the same period in Fall 2025.',
       facts: [
         [
           'What it is',
@@ -159,7 +159,7 @@ export const PROJECTS: Project[] = [
       validation: [
         {
           figure: '15,000+',
-          body: 'Quarterly active users (65,000+ cumulative), averaged from Fall 2025 to the present.',
+          body: 'Quarterly active users (70,000+ cumulative), averaged from Fall 2025 to the present.',
         },
         { figure: '109%', body: 'Growth Fall over Fall, comparing the first five weeks of instruction: 4,010 to 8,370 users.' },
         {
@@ -168,7 +168,7 @@ export const PROJECTS: Project[] = [
         },
       ],
       resultsNote:
-        'Users are anonymous browser IDs, so one person on two devices counts twice. The returning rate is likely conservative for the same reason. PostHog data as of Oct 26, 2026.',
+        'Users are anonymous browser IDs, so one person on two devices counts twice. The returning rate is likely conservative for the same reason. PostHog data as of Oct 26, 2026; cumulative users as of Dec 2026.',
       lessons: {
         intro:
           'I started on Cattlelog as a newer designer, and most of what I know about hierarchy, scope and hierarchy I learned by getting it wrong in front of real users.',
